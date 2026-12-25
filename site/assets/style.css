@@ -146,7 +146,7 @@ code, kbd { font-family: var(--mono); }
   padding: 8px 16px;
   border-radius: 999px;
   background: var(--fg);
-  color: var(--bg);
+  color: var(--bg) !important;   /* 覆盖 .nav-links a 的前景色，避免深底压深字 */
   font-size: 14.5px;
   font-weight: 700;
   transition: transform .18s, opacity .18s;
