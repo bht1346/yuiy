@@ -348,6 +348,22 @@ code, kbd { font-family: var(--mono); }
   white-space: nowrap;
 }
 
+/* 镜像下载次级链接 */
+.dl-mirror {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg-mute);
+  margin-top: -4px;
+  transition: color .18s;
+}
+.dl-mirror:hover { color: var(--brand); }
+.dl-mirror svg { opacity: .7; }
+.dl-mirror:hover svg { opacity: 1; }
+
 /* ---------- 目录树 ---------- */
 
 .tree {
