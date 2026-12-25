@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSCS 音乐共享系统 · 让服务器上的每一个人都能一起听歌</title>
+<meta name="description" content="MSCS（Music Share Client-Server）是一套独立的 Minecraft Java 版音乐共享方案：一个服务端插件 + Forge / Fabric 客户端模组。目录即曲库，全聊天控制，零 Paper 专有 API，0-mixin。">
+<meta property="og:title" content="MSCS 音乐共享系统">
+<meta property="og:description" content="把音乐放进一个目录，全服就能一起听。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+        <path d="M25 44V20l16-4v20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="44" r="5" fill="#fff"/>
+        <circle cx="37" cy="36" r="5" fill="#fff"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64">
+          <stop stop-color="#6C5CE7"/><stop offset="0.55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#00B894"/>
+        </linearGradient></defs>
+      </svg>
+      <span class="brand-name">MSCS</span>
+      <span class="brand-sub">音乐共享系统</span>
+    </a>
+
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <div class="nav-links">
+      <a href="#features">特性</a>
+      <a href="#download">下载</a>
+      <a href="#usage">用法</a>
+      <a href="install.html">安装</a>
+      <a href="protocol.html">协议</a>
+      <a class="nav-cta" href="https://github.com/bht1346/MSCS" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>把音乐放进一个目录<br><span class="grad">全服就能一起听</span></h1>
+      <p class="lead">
+        MSCS（Music Share Client-Server）是一套完全独立的 Minecraft Java 版音乐共享方案：
+        一个服务端插件 + 两个客户端模组。服主把 MP3 丢进目录，玩家敲一条
+        <code>/ms play 歌名</code>，音乐就到了耳朵里。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+          下载 v1.0.0
+        </a>
+        <a class="btn btn-ghost" href="install.html">安装指南</a>
+        <a class="btn btn-ghost" href="protocol.html">协议文档</a>
+      </div>
+
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>Minecraft 26.3</span>
+        <span class="badge"><span class="dot"></span>Java 25</span>
+        <span class="badge"><span class="dot"></span>Forge 66.1.0</span>
+        <span class="badge"><span class="dot"></span>Fabric 0.165.0</span>
+        <span class="badge"><span class="dot"></span>GPL-3.0</span>
+        <span class="badge"><span class="dot"></span>0-mixin</span>
+      </div>
+    </div>
+
+    <div class="terminal" aria-label="指令演示">
+      <div class="term-bar"><i></i><i></i><i></i><span>survival · 聊天栏</span></div>
+      <div class="term-body">
+        <div class="l"><span class="t-p">&gt;</span> <span class="t-cmd">/ms play 过年歌.mp3 @a</span></div>
+        <div class="l"><span class="t-ok">[MSCS]</span> 已向 <span class="t-ok">全服</span> 推送：过年歌.mp3</div>
+        <div class="l"><span class="t-dim">[MSCS]</span> 正在播放：过年歌.mp3</div>
+        <div class="l"> </div>
+        <div class="l"><span class="t-p">&gt;</span> <span class="t-cmd">/ms pause</span></div>
+        <div class="l"><span class="t-dim">[MSCS]</span> 已暂停</div>
+        <div class="l"> </div>
+        <div class="l"><span class="t-p">&gt;</span> <span class="t-cmd">/ms seek +30</span></div>
+        <div class="l"><span class="t-dim">[MSCS]</span> 已跳转到 00:30</div>
+        <div class="l"> </div>
+        <div class="l"><span class="t-warn">[MSCS]</span> 玩家 Steve 未安装客户端模组，无法收取音乐</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section section--alt" id="features">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">核心特性</span>
+      <h2 class="sec-title">简单到不像一个模组</h2>
+      <p class="sec-lead">没有 GUI、没有弹窗、没有悬浮窗、没有按键绑定。一切控制都在聊天框里完成，手机端玩家也能用。</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3>目录即曲库</h3>
+        <p>不需要注册、不需要清单文件、不需要歌单、不需要编号。把 <code>.mp3</code> 丢进目录立刻能播，<strong>文件名就是歌名</strong>，删掉文件这个歌就没了。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l3 2-3 2z"/></svg>
+        </div>
+        <h3>一套协议三端互通</h3>
+        <p>服务端插件、Forge、Fabric 靠原版 Plugin Message 通信，通道 <code>mscs:main</code>。Forge 玩家和 Fabric 玩家可以同服，各听各的也行，一起听也行。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>零缓存不留垃圾</h3>
+        <p>客户端只保留一个缓冲文件 <code>config/ms/tmp/current_cache.tmp</code>，下一首直接覆盖，播完就删。永远不会越用越大。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8"/></svg>
+        </div>
+        <h3>一个 jar 通用</h3>
+        <p>零 Paper 专有 API，服务端一个 jar 通吃 Paper / Purpur / Spigot / CraftBukkit 等主流插件服，冷门核心暂不照顾。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 1-4.5 4.3 1.1 6.2L12 16.8 6.4 19.5l1.1-6.2L3 9l6-1z"/></svg>
+        </div>
+        <h3>为第三方交付而生</h3>
+        <p>不碰账号、不碰隐私、不联外网。全可见目录 + <code>说明.txt</code>，普通玩家打开文件夹就知道怎么回事，不会以为装了带毒的软件。</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        </div>
+        <h3>权限交给服主</h3>
+        <p>标准 Bukkit 权限节点 <code>mscs.level.1</code> ~ <code>.4</code>，兼容 LuckPerms、PermissionsEx 等任意权限插件，不绑定任何一家 API。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">下载</span>
+      <h2 class="sec-title">三件套，各取所需</h2>
+      <p class="sec-lead">服主装服务端插件，玩家按自己的加载器选一个模组。全部成品都在 GitHub Releases。</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="dl-card">
+        <div class="dl-head">
+          <div class="dl-icon plugin">S</div>
+          <div>
+            <h3>服务端插件</h3>
+            <div class="dl-meta">Paper / Purpur / Spigot / CraftBukkit</div>
+          </div>
+        </div>
+        <p class="desc">丢进 <code>plugins/</code> 即可。首次运行自动生成 <code>plugins/MSCS/songs/</code> 目录，把 MP3 放进去即可被全服识别。</p>
+        <div class="dl-file">MSCS-Plugin-1.0.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Plugin-1.0.0.jar" download>下载插件</a>
+      </article>
+
+      <article class="dl-card">
+        <div class="dl-head">
+          <div class="dl-icon forge">F</div>
+          <div>
+            <h3>Forge 模组</h3>
+            <div class="dl-meta">Forge 66.1.0 · Minecraft 26.3</div>
+          </div>
+        </div>
+        <p class="desc">放进客户端 <code>mods/</code> 目录。进服后自动创建 <code>config/ms/</code>，可以放自己的歌，只有自己能听。</p>
+        <div class="dl-file">MSCS-Forge-1.0.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Forge-1.0.0.jar" download>下载 Forge 版</a>
+      </article>
+
+      <article class="dl-card">
+        <div class="dl-head">
+          <div class="dl-icon fabric">F</div>
+          <div>
+            <h3>Fabric 模组</h3>
+            <div class="dl-meta">Fabric Loader 0.20.1 · API 0.165.0</div>
+          </div>
+        </div>
+        <p class="desc">与 Forge 版功能完全一致，同一个协议。装哪个都行，也可以两个一起用，互不冲突。</p>
+        <div class="dl-file">MSCS-Fabric-1.0.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Fabric-1.0.0.jar" download>下载 Fabric 版</a>
+      </article>
+    </div>
+
+    <div style="margin-top:26px;text-align:center">
+      <a class="btn btn-primary" href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">查看全部版本与更新日志</a>
+    </div>
+
+    <div class="note note-warn" style="margin-top:30px">
+      <span class="note-ico">!</span>
+      <div>
+        <strong>只从官方仓库下载</strong>
+        <p>建议只从 <a href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">bht1346/MSCS 的 Releases</a> 获取安装包，第三方转载的 jar 无法保证内容未被篡改。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="usage">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">使用方式</span>
+      <h2 class="sec-title">三条指令，一首歌</h2>
+      <p class="sec-lead">文件名支持中文和空格，敲命令时按 <code>Tab</code> 会自动补全。所有参数——子命令、文件名、在线玩家、等级——都来自实时扫描结果。</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <div class="cmd-grid">
+          <div class="cmd">
+            <code>/ms play &lt;文件名&gt;</code>
+            <p>给自己播放指定音乐</p>
+          </div>
+          <div class="cmd">
+            <code>/ms play &lt;文件名&gt; &lt;玩家&gt;</code>
+            <p>播给指定玩家一个人听</p>
+          </div>
+          <div class="cmd">
+            <code>/ms play &lt;文件名&gt; @a</code>
+            <p>全服广播</p>
+          </div>
+          <div class="cmd">
+            <code>/ms pause [玩家|@a]</code>
+            <p>暂停播放</p>
+          </div>
+          <div class="cmd">
+            <code>/ms resume [玩家|@a]</code>
+            <p>继续播放</p>
+          </div>
+          <div class="cmd">
+            <code>/ms stop [玩家|@a]</code>
+            <p>停止播放并清理缓冲</p>
+          </div>
+          <div class="cmd">
+            <code>/ms seek &lt;+10|-10|+30|-30|0:30&gt;</code>
+            <p>快进、快退或跳转到指定时间</p>
+          </div>
+          <div class="cmd">
+            <code>/ms list</code>
+            <p>列出 songs 目录里现有的 MP3</p>
+          </div>
+          <div class="cmd">
+            <code>/ms st &lt;等级&gt; &lt;true|false&gt;</code>
+            <p>设置某等级的音乐开关</p>
+          </div>
+          <div class="cmd">
+            <code>/ms reload</code>
+            <p>手动重扫 songs 目录</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="blk">目录约定</h3>
+        <div class="tree">
+<span class="p">服务端</span>  plugins/MSCS/
+├── <span class="k">songs/</span>          <span class="c"># 服主自放的歌，全服可听</span>
+│   └── <span class="k">任意名字.mp3</span>
+└── <span class="k">说明.txt</span>        <span class="c"># 自动生成，告诉玩家这是什么</span>
+
+<span class="p">客户端</span>  config/ms/
+├── <span class="k">我的歌.mp3</span>      <span class="c"># 自己的歌，优先级最高</span>
+└── <span class="k">tmp/</span>            <span class="c"># 临时缓冲与非音乐文件</span>
+    └── <span class="k">current_cache.tmp</span>
+        </div>
+
+        <div class="note note-info" style="margin-top:24px">
+          <span class="note-ico">i</span>
+          <div>
+            <strong>客户端同名优先</strong>
+            <p>你本地有 <code>同名.mp3</code> 就直接播本地的；没有的话，服务端会以二进制分块把它发给你，不转 Base64。</p>
+          </div>
+        </div>
+
+        <div class="note note-ok" style="margin-top:14px">
+          <span class="note-ico">&#10003;</span>
+          <div>
+            <strong>没装模组也能进服</strong>
+            <p>只是收不到音乐。服务端会明确提示「该玩家无法收取音乐」，不会静默失败。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">常见问题</span>
+      <h2 class="sec-title">你可能想问的</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">支持哪些服务端核心？</button>
+        <div class="faq-a"><p>Paper、Purpur、Spigot、CraftBukkit 等主流插件服都可以，插件只使用 Bukkit/Spigot 标准 API，不依赖任何 Paper 专有接口，所以一个 jar 通吃。冷门核心暂不在支持范围内。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Forge 和 Fabric 能一起用吗？</button>
+        <div class="faq-a"><p>可以。两端用的是同一套协议、同一个通道 <code>mscs:main</code>，同服的不同玩家可以装不同的模组，各听各的也行，一起听也行。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">客户端会一直占硬盘吗？</button>
+        <div class="faq-a"><p>不会。客户端只保留一个缓冲文件 <code>config/ms/tmp/current_cache.tmp</code>，新歌来了直接覆盖它，播完就删除。不会越用越大，也不会在目录里堆出一堆莫名其妙的后缀文件。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">它会偷偷上传我的歌吗？</button>
+        <div class="faq-a"><p>不会。客户端本地的歌只在你自己机器上播放，只有当你自己没这首歌、又主动让服务端推送时，才会收到对应的那一首。整个系统不碰账号、不碰隐私、不联外网。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">歌名的格式有限制吗？</button>
+        <div class="faq-a"><p>没有特殊限制，中文、空格、符号都可以，文件名即歌名。指令里的文件名支持 <code>Tab</code> 补全，不用手打全名。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">怎么限制只有管理员能用？</button>
+        <div class="faq-a"><p>用 <code>/ms st &lt;等级&gt; &lt;true|false&gt;</code> 设置等级开关。共 5 个等级：<code>player</code>、<code>vipplayer</code>、<code>vvipplayer</code>、<code>vvvipplayer</code>、<code>svipplayer</code>，管理员等级由标准 Bukkit 权限节点 <code>mscs.level.1</code> ~ <code>.4</code> 决定，兼容任意权限插件。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta">
+      <h2>把歌放进去，全服都能听</h2>
+      <p>三份 jar，一个 jar 服务端通用。开源、免费、协议 GPL-3.0，代码全部公开。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">前往 Releases 下载</a>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS" target="_blank" rel="noopener">查看源码</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g2)"/>
+            <path d="M25 44V20l16-4v20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21" cy="44" r="5" fill="#fff"/>
+            <circle cx="37" cy="36" r="5" fill="#fff"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="64" y2="64">
+              <stop stop-color="#6C5CE7"/><stop offset="0.55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#00B894"/>
+            </linearGradient></defs>
+          </svg>
+          <span class="brand-name">MSCS</span>
+        </a>
+        <p>Music Share Client-Server · 让服务器上的每一个人都能一起听歌。</p>
+      </div>
+
+      <div>
+        <h5>文档</h5>
+        <ul>
+          <li><a href="install.html">安装指南</a></li>
+          <li><a href="protocol.html">协议文档</a></li>
+          <li><a href="https://github.com/bht1346/MSCS#%E6%8C%87%E4%BB%A4%E4%B8%80%E8%A7%88" target="_blank" rel="noopener">指令一览</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>项目</h5>
+        <ul>
+          <li><a href="https://github.com/bht1346/MSCS" target="_blank" rel="noopener">源码仓库</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 协议</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>MSCS · 本站与项目代码均以 GPL-3.0 协议发布</span>
+      <span>本站由 GitHub Pages 托管</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

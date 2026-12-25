@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>协议文档 · MSCS 音乐共享系统</title>
+<meta name="description" content="MSCS 通信协议文档：通道 mscs:main、包类型、编码方式、分块传输与目录扫描规则。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+        <path d="M25 44V20l16-4v20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="44" r="5" fill="#fff"/>
+        <circle cx="37" cy="36" r="5" fill="#fff"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64">
+          <stop stop-color="#6C5CE7"/><stop offset="0.55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#00B894"/>
+        </linearGradient></defs>
+      </svg>
+      <span class="brand-name">MSCS</span>
+      <span class="brand-sub">音乐共享系统</span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="index.html#features">特性</a>
+      <a href="index.html#download">下载</a>
+      <a href="index.html#usage">用法</a>
+      <a href="install.html">安装</a>
+      <a href="protocol.html">协议</a>
+      <a class="nav-cta" href="https://github.com/bht1346/MSCS" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / 协议文档</div>
+    <h1>协议文档</h1>
+    <p>MSCS 的全部通信都建立在原版游戏自带的 Plugin Message 之上：一个通道名加一段字节数组。够用，就够了。</p>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap">
+    <nav class="toc">
+      <h5>本页目录</h5>
+      <ul>
+        <a href="#basics">基础约定</a>
+        <a href="#packets">包类型</a>
+        <a href="#flow">典型流程</a>
+        <a href="#transfer">分块传输</a>
+        <a href="#scan">目录扫描</a>
+        <a href="#impl">实现接入</a>
+      </ul>
+    </nav>
+
+    <h2 class="blk" id="basics">基础约定</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>项</th><th>值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>通道名</td><td><code>mscs:main</code></td></tr>
+          <tr><td>协议版本</td><td><code>1</code>（随 <code>HELLO</code> 交换）</td></tr>
+          <tr><td>编码</td><td><code>DataOutputStream</code> / <code>DataInputStream</code>（Java 原生）</td></tr>
+          <tr><td>字符串</td><td><code>writeUTF</code> / <code>readUTF</code>（UTF-8，两字节长度前缀）</td></tr>
+          <tr><td>整数</td><td><code>writeInt</code> / <code>readInt</code>（大端 4 字节）</td></tr>
+          <tr><td>分块大小</td><td><code>24 KB</code>（<code>24576</code> 字节）</td></tr>
+          <tr><td>单包上限</td><td><code>1048576</code> 字节（<code>Messenger.MAX_MESSAGE_SIZE</code>）</td></tr>
+          <tr><td>每 tick 发包数</td><td><code>4</code>（服务端侧限速）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note note-info" style="margin-top:22px">
+      <span class="note-ico">i</span>
+      <div>
+        <strong>不要用 FriendlyByteBuf 专有编码</strong>
+        <p>三端必须逐字节一致。服务端用的是 Bukkit 的 <code>Messenger</code>，客户端用的是各自的缓冲区抽象，写法统一收敛到 <code>DataOutputStream</code> / <code>DataInputStream</code> 两个类上。</p>
+      </div>
+    </div>
+
+    <h2 class="blk" id="packets">包类型</h2>
+
+    <p class="blk">每个包的首部都是一个 <code>int</code> 类型的包号，后面跟各自的负载。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>号</th><th>名称</th><th>方向</th><th>负载</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>1</code></td><td><code>HELLO</code></td><td>C → S</td>
+            <td><code>int version</code></td>
+            <td>客户端进服后登记自己的存在，服务端据此判断谁能收音乐</td>
+          </tr>
+          <tr>
+            <td><code>2</code></td><td><code>PLAY</code></td><td>S → C</td>
+            <td><code>UTF fileName</code></td>
+            <td>让客户端播放指定文件名的音乐</td>
+          </tr>
+          <tr>
+            <td><code>3</code></td><td><code>NEED_FILE</code></td><td>C → S</td>
+            <td><code>UTF fileName</code></td>
+            <td>客户端本地没有这首歌，向服务端索要</td>
+          </tr>
+          <tr>
+            <td><code>4</code></td><td><code>DATA_CHUNK</code></td><td>S → C</td>
+            <td><code>UTF fileName, int totalChunks, int index, int length, byte[length]</code></td>
+            <td>二进制分块，<strong>不转 Base64</strong></td>
+          </tr>
+          <tr>
+            <td><code>5</code></td><td><code>TRANSFER_END</code></td><td>S → C</td>
+            <td><code>UTF fileName, long totalBytes, UTF md5</code></td>
+            <td>传输结束，带总长度与 MD5 校验值</td>
+          </tr>
+          <tr>
+            <td><code>6</code></td><td><code>PAUSE</code></td><td>S → C</td>
+            <td>空</td><td>暂停播放</td>
+          </tr>
+          <tr>
+            <td><code>7</code></td><td><code>RESUME</code></td><td>S → C</td>
+            <td>空</td><td>继续播放</td>
+          </tr>
+          <tr>
+            <td><code>8</code></td><td><code>STOP</code></td><td>S → C</td>
+            <td>空</td><td>停止播放并清理缓冲</td>
+          </tr>
+          <tr>
+            <td><code>9</code></td><td><code>SEEK</code></td><td>S → C</td>
+            <td><code>byte mode, long millis</code></td>
+            <td>跳转。<code>mode=0</code> 相对，<code>mode=1</code> 绝对</td>
+          </tr>
+          <tr>
+            <td><code>10</code></td><td><code>ACK</code></td><td>C → S</td>
+            <td><code>UTF fileName, int resultCode</code></td>
+            <td>客户端回执</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="blk">ACK 结果码</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>码</th><th>常量</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>0</code></td><td><code>ACK_OK</code></td><td>本地文件可用或传输成功</td></tr>
+          <tr><td><code>1</code></td><td><code>ACK_NO_LOCAL_FILE</code></td><td>本地没有这首歌，且不需要服务端下发</td></tr>
+          <tr><td><code>2</code></td><td><code>ACK_TRANSFER_FAILED</code></td><td>传输失败或校验不通过</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="blk" id="flow">典型流程</h2>
+
+    <div class="tree">
+<span class="t-dim">1. 玩家进服</span>
+   客户端 → 服务端:  <span class="t-cmd">HELLO</span>  (version=1)
+   服务端: 登记该玩家为 <span class="t-ok">capablePlayers</span>
+
+<span class="t-dim">2. 服主广播一首歌</span>
+   服主 → 服务端:  <span class="t-cmd">/ms play 过年歌.mp3 @a</span>
+   服务端: 检查目标玩家是否在 capablePlayers 中
+         客户端 ← 服务端:  <span class="t-cmd">PLAY</span>  ("过年歌.mp3")
+
+<span class="t-dim">3. 客户端找歌</span>
+   客户端: 检查 config/ms/ 里有没有同名 .mp3
+         ├── 有 → 直接播本地文件（<span class="t-ok">ACK_OK</span>），流程结束
+         └── 无 → 客户端 → 服务端: <span class="t-cmd">NEED_FILE</span>  ("过年歌.mp3")
+
+<span class="t-dim">4. 服务端下发文件</span>
+   服务端 → 客户端:  <span class="t-cmd">DATA_CHUNK</span> × N   <span class="c"># 每 tick 最多 4 块</span>
+   服务端 → 客户端:  <span class="t-cmd">TRANSFER_END</span>  (totalBytes, md5)
+   客户端: 写入 config/ms/tmp/current_cache.tmp，校验 MD5
+         客户端 → 服务端: <span class="t-cmd">ACK</span>  ("过年歌.mp3", ACK_OK)
+
+<span class="t-dim">5. 播完</span>
+   客户端: 删除 config/ms/tmp/current_cache.tmp
+    </div>
+
+    <div class="note note-warn" style="margin-top:22px">
+      <span class="note-ico">!</span>
+      <div>
+        <strong>目标没装模组时</strong>
+        <p>服务端不会静默丢弃，会向发起方回显「该玩家无法收取音乐」。这是有意为之——让服主一眼看出问题出在哪。</p>
+      </div>
+    </div>
+
+    <h2 class="blk" id="transfer">分块传输</h2>
+
+    <p class="blk">音频本体以二进制直接下发，不做 Base64 编码，不额外膨胀体积。</p>
+
+    <div class="grid grid-3">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        <h3>24 KB 一块</h3>
+        <p>每块 <code>24576</code> 字节，远低于 <code>Messenger</code> 的 1 MB 上限，避免触碰部分核心的消息长度限制。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3>每 tick 4 块</h3>
+        <p>服务端按 tick 限速下发，避免一次性灌爆客户端的网络线程。</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>MD5 校验</h3>
+        <p><code>TRANSFER_END</code> 携带总长度与 MD5，客户端校验后才落盘播放。</p>
+      </div>
+    </div>
+
+    <h2 class="blk" id="scan">目录扫描规则</h2>
+
+    <p class="blk">服务端与客户端的扫描规则一致，规则本身也很简单：</p>
+
+    <ul class="blk" style="list-style:disc;padding-left:24px;color:var(--fg-soft)">
+      <li>只扫目录<strong>根层</strong>的 <code>*.mp3</code>，不递归</li>
+      <li>文件名即歌名，<strong>不做任何注册或清单</strong></li>
+      <li>大小写不敏感地识别扩展名</li>
+      <li>客户端的 <code>tmp/</code> 目录<strong>整体跳过</strong></li>
+      <li>除 MP3 外的其他文件自动忽略</li>
+      <li>客户端本地有同名文件时，<strong>优先播本地</strong></li>
+    </ul>
+
+    <div class="tree" style="margin-top:22px">
+<span class="p">服务端</span>  plugins/MSCS/songs/     <span class="c"># 只看这一层</span>
+<span class="p">客户端</span>  config/ms/              <span class="c"># 只看这一层，tmp/ 整体排除</span>
+    </div>
+
+    <h3 class="blk">缓冲文件</h3>
+
+    <div class="note note-info">
+      <span class="note-ico">i</span>
+      <div>
+        <strong>单槽位，覆盖式</strong>
+        <p>客户端只保留 <code>config/ms/tmp/current_cache.tmp</code> 一个缓冲文件。新歌来了直接覆盖它，播完删除。<code>tmp/</code> 是可见的普通目录，其他非音乐文件也可以放进去，扫描时整体跳过。</p>
+      </div>
+    </div>
+
+    <h2 class="blk" id="impl">实现接入</h2>
+
+    <p class="blk">想写自己的客户端或服务端？照下面这几步来。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>注册通道</h4>
+          <p>客户端侧需要注册通道，否则收到的数据会被当作未知载荷丢弃。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>实现包编解码</h4>
+          <p>严格按上表的包号与负载顺序读写，用 <code>DataOutputStream</code> / <code>DataInputStream</code>。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>进服发 HELLO</h4>
+          <p>客户端进入世界后立刻发送一次 <code>HELLO</code>，否则服务端不会认为你能收音乐。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h4>回 ACK</h4>
+          <p>播放请求处理完（无论成功、失败还是走了 NEED_FILE 流程）都要回一个 <code>ACK</code>。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="blk">26.3 版本上的实现要点</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>端</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>服务端</td>
+            <td>26.3 中自定义载荷类型已改为 <code>CustomPacketPayload</code>；服务端侧通过 <code>Messenger</code> 收发</td>
+          </tr>
+          <tr>
+            <td>Forge</td>
+            <td>使用 <code>ChannelBuilder</code> + <code>CustomPayloadEvent</code> + <code>ForgePayload</code>；需显式注册通道，否则载荷会被丢弃</td>
+          </tr>
+          <tr>
+            <td>Fabric</td>
+            <td>通过 <code>ClientLevelEvents</code> 感知进服时机；编码接口参数顺序为 <code>encode(payload, buf)</code>，payload 在前</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note note-ok" style="margin-top:22px">
+      <span class="note-ico">&#10003;</span>
+      <div>
+        <strong>有一致性单测兜底</strong>
+        <p>仓库里的 <code>ProtocolTest</code> 会逐字节比对服务端与客户端的编解码结果，任何一端改了包格式都会让 <code>mvn test</code> 变红。想接入的话，照着它写就行。</p>
+      </div>
+    </div>
+
+    <div class="note note-info" style="margin-top:14px">
+      <span class="note-ico">i</span>
+      <div>
+        <strong>完整源码</strong>
+        <p>服务端 <code>mscs-plugin/src/main/java/com/mscs/plugin/Protocol.java</code>，客户端 <code>mscs-client-core/src/main/java/com/mscs/client/ClientProtocol.java</code>。</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g2)"/>
+            <path d="M25 44V20l16-4v20" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21" cy="44" r="5" fill="#fff"/>
+            <circle cx="37" cy="36" r="5" fill="#fff"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="64" y2="64">
+              <stop stop-color="#6C5CE7"/><stop offset="0.55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#00B894"/>
+            </linearGradient></defs>
+          </svg>
+          <span class="brand-name">MSCS</span>
+        </a>
+        <p>Music Share Client-Server · 让服务器上的每一个人都能一起听歌。</p>
+      </div>
+      <div>
+        <h5>文档</h5>
+        <ul>
+          <li><a href="install.html">安装指南</a></li>
+          <li><a href="protocol.html">协议文档</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>项目</h5>
+        <ul>
+          <li><a href="https://github.com/bht1346/MSCS" target="_blank" rel="noopener">源码仓库</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/bht1346/MSCS/issues" target="_blank" rel="noopener">问题反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>MSCS · 本站与项目代码均以 GPL-3.0 协议发布</span>
+      <span>本站由 GitHub Pages 托管</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
