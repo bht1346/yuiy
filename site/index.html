@@ -274,17 +274,22 @@
 
       <div>
         <h3 class="blk">目录约定</h3>
-        <div class="tree">
-<span class="p">服务端</span>  plugins/MSCS/
-├── <span class="k">songs/</span>          <span class="c"># 服主自放的歌，全服可听</span>
+        <div class="tree"><span class="p">服务端</span>  plugins/MSCS/
+├── <span class="k">songs/</span>
 │   └── <span class="k">任意名字.mp3</span>
-└── <span class="k">说明.txt</span>        <span class="c"># 自动生成，告诉玩家这是什么</span>
+└── <span class="k">说明.txt</span>
 
 <span class="p">客户端</span>  config/ms/
-├── <span class="k">我的歌.mp3</span>      <span class="c"># 自己的歌，优先级最高</span>
-└── <span class="k">tmp/</span>            <span class="c"># 临时缓冲与非音乐文件</span>
-    └── <span class="k">current_cache.tmp</span>
-        </div>
+├── <span class="k">我的歌.mp3</span>
+└── <span class="k">tmp/</span>
+    └── <span class="k">current_cache.tmp</span></div>
+
+        <ul class="tree-notes">
+          <li><code>songs/</code> —— 服主自放的歌，全服可听</li>
+          <li><code>说明.txt</code> —— 自动生成，告诉玩家这是什么</li>
+          <li><code>我的歌.mp3</code> —— 自己的歌，优先级最高</li>
+          <li><code>tmp/</code> —— 临时缓冲与非音乐文件，其中 <code>current_cache.tmp</code> 是唯一缓冲槽，覆盖式，播完即删</li>
+        </ul>
 
         <div class="note note-info" style="margin-top:24px">
           <span class="note-ico">i</span>

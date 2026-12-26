@@ -158,20 +158,27 @@
 
     <p class="blk">所有目录都明明白白摆在你看得见的地方，没有隐藏目录，没有隐藏文件。</p>
 
-    <div class="tree">
-<span class="p">服务端</span>  plugins/MSCS/
-├── <span class="k">songs/</span>             <span class="c"># 服主自放的歌，全服可听</span>
+    <div class="tree"><span class="p">服务端</span>  plugins/MSCS/
+├── <span class="k">songs/</span>
 │   ├── <span class="k">过年歌.mp3</span>
 │   └── <span class="k">Another Song.mp3</span>
-├── <span class="k">说明.txt</span>           <span class="c"># 自动生成，说明这是什么</span>
-└── <span class="k">config.yml</span>         <span class="c"># 插件自身配置</span>
+├── <span class="k">说明.txt</span>
+└── <span class="k">config.yml</span>
 
 <span class="p">客户端</span>  config/ms/
-├── <span class="k">我的歌.mp3</span>         <span class="c"># 自己的歌，优先于服务端同名文件</span>
-├── <span class="k">随手记.txt</span>         <span class="c"># 非音乐文件会被自动跳过</span>
-└── <span class="k">tmp/</span>               <span class="c"># 临时目录，扫描时整体跳过</span>
-    └── <span class="k">current_cache.tmp</span>  <span class="c"># 唯一缓冲槽，覆盖式，播完即删</span>
-    </div>
+├── <span class="k">我的歌.mp3</span>
+├── <span class="k">随手记.txt</span>
+└── <span class="k">tmp/</span>
+    └── <span class="k">current_cache.tmp</span></div>
+
+    <ul class="tree-notes">
+      <li><code>songs/</code> —— 服主自放的歌，全服可听</li>
+      <li><code>说明.txt</code> —— 自动生成，说明这是什么</li>
+      <li><code>config.yml</code> —— 插件自身配置</li>
+      <li><code>我的歌.mp3</code> —— 自己的歌，优先于服务端同名文件</li>
+      <li><code>随手记.txt</code> —— 非音乐文件会被自动跳过</li>
+      <li><code>tmp/</code> —— 临时目录，扫描时整体跳过；其中 <code>current_cache.tmp</code> 是唯一缓冲槽，覆盖式，播完即删</li>
+    </ul>
 
     <div class="note note-warn" style="margin-top:24px">
       <span class="note-ico">!</span>
