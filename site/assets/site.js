@@ -45,4 +45,47 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+
+  // ---------- 弹窗 ----------
+  var openModal = function (id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var first = m.querySelector('.pick-btn');
+    if (first) first.focus();
+  };
+
+  var closeModal = function (m) {
+    if (!m) return;
+    m.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openModal(btn.getAttribute('data-modal-open'));
+    });
+  });
+
+  document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      closeModal(btn.closest('.modal'));
+    });
+  });
+
+  // 点击遮罩关闭（点在卡片内部不关）
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+      if (e.target === m) closeModal(m);
+    });
+  });
+
+  // ESC 关闭
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var open = document.querySelector('.modal.open');
+      if (open) closeModal(open);
+    }
+  });
 })();

@@ -55,10 +55,10 @@
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#download">
+        <button class="btn btn-primary" data-modal-open="dl-modal" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
           下载 v1.0.0
-        </a>
+        </button>
         <a class="btn btn-ghost" href="install.html">安装指南</a>
         <a class="btn btn-ghost" href="protocol.html">协议文档</a>
       </div>
@@ -172,10 +172,7 @@
         <p class="desc">丢进 <code>plugins/</code> 即可。首次运行自动生成 <code>plugins/MSCS/songs/</code> 目录，把 MP3 放进去即可被全服识别。</p>
         <div class="dl-file">MSCS-Plugin-1.0.0.jar</div>
         <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Plugin-1.0.0.jar" download>下载插件</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Plugin-1.0.0.jar" download>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-          镜像下载（gh-proxy.org）
-        </a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Plugin-1.0.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
 
       <article class="dl-card">
@@ -189,10 +186,7 @@
         <p class="desc">放进客户端 <code>mods/</code> 目录。进服后自动创建 <code>config/ms/</code>，可以放自己的歌，只有自己能听。</p>
         <div class="dl-file">MSCS-Forge-1.0.0.jar</div>
         <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Forge-1.0.0.jar" download>下载 Forge 版</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Forge-1.0.0.jar" download>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-          镜像下载（gh-proxy.org）
-        </a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Forge-1.0.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
 
       <article class="dl-card">
@@ -206,10 +200,7 @@
         <p class="desc">与 Forge 版功能完全一致，同一个协议。装哪个都行，也可以两个一起用，互不冲突。</p>
         <div class="dl-file">MSCS-Fabric-1.0.0.jar</div>
         <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Fabric-1.0.0.jar" download>下载 Fabric 版</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Fabric-1.0.0.jar" download>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-          镜像下载（gh-proxy.org）
-        </a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Fabric-1.0.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
     </div>
 
@@ -410,6 +401,63 @@
     </div>
   </div>
 </footer>
+
+<div class="modal" id="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="dl-modal-title">下载 MSCS v1.0.0</h3>
+        <p>选择一个版本，可以走官方直链或镜像站</p>
+      </div>
+      <button class="modal-close" data-modal-close type="button" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="pick">
+        <div class="pick-icon plugin">S</div>
+        <div class="pick-info">
+          <h4>服务端插件</h4>
+          <code>MSCS-Plugin-1.0.0.jar</code>
+        </div>
+        <div class="pick-links">
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Plugin-1.0.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Plugin-1.0.0.jar" download>镜像站</a>
+        </div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-icon forge">F</div>
+        <div class="pick-info">
+          <h4>Forge 模组</h4>
+          <code>MSCS-Forge-1.0.0.jar</code>
+        </div>
+        <div class="pick-links">
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Forge-1.0.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Forge-1.0.0.jar" download>镜像站</a>
+        </div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-icon fabric">F</div>
+        <div class="pick-info">
+          <h4>Fabric 模组</h4>
+          <code>MSCS-Fabric-1.0.0.jar</code>
+        </div>
+        <div class="pick-links">
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Fabric-1.0.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v1.0.0/MSCS-Fabric-1.0.0.jar" download>镜像站</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      镜像站为 <a href="https://gh-proxy.org/" target="_blank" rel="noopener">gh-proxy.org</a>，仅转发同一份文件，内容与官方完全一致。
+      其他版本见 <a href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">Releases 页面</a>。
+    </div>
+  </div>
+</div>
 
 <script src="assets/site.js"></script>
 </body>

@@ -348,21 +348,144 @@ code, kbd { font-family: var(--mono); }
   white-space: nowrap;
 }
 
-/* 镜像下载次级链接 */
+/* 镜像下载次级链接：低调，不抢主按钮的视觉重量 */
 .dl-mirror {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--fg-mute);
-  margin-top: -4px;
-  transition: color .18s;
+  opacity: .75;
+  transition: color .18s, opacity .18s;
 }
-.dl-mirror:hover { color: var(--brand); }
-.dl-mirror svg { opacity: .7; }
+.dl-mirror:hover { color: var(--brand); opacity: 1; }
+.dl-mirror svg { opacity: .6; }
 .dl-mirror:hover svg { opacity: 1; }
+
+/* ---------- 下载弹窗 ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, #0b0d11 62%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.modal.open { opacity: 1; visibility: visible; }
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(14px) scale(.985);
+  transition: transform .24s cubic-bezier(.2, .8, .3, 1);
+}
+.modal.open .modal-card { transform: translateY(0) scale(1); }
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.modal-head h3 { font-size: 18px; font-weight: 800; letter-spacing: -.015em; margin-bottom: 3px; }
+.modal-head p { font-size: 13.5px; color: var(--fg-mute); }
+.modal-close {
+  margin-left: auto;
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-soft);
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background .18s, color .18s;
+}
+.modal-close:hover { background: var(--border-soft); color: var(--fg); }
+
+.modal-body { padding: 8px 24px 20px; }
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.pick:last-child { border-bottom: 0; }
+.pick-icon {
+  width: 38px; height: 38px; flex: none;
+  border-radius: 11px;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 14px; color: #fff;
+}
+.pick-icon.plugin { background: linear-gradient(135deg, #f39c12, #e67e22); }
+.pick-icon.forge { background: linear-gradient(135deg, #4a6cf7, #2f4bb8); }
+.pick-icon.fabric { background: linear-gradient(135deg, #c78b3a, #a06a22); }
+.pick-info { flex: 1; min-width: 0; }
+.pick-info h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+.pick-info code {
+  font-size: 12px;
+  color: var(--fg-mute);
+  font-family: var(--mono);
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.pick-links { display: flex; gap: 8px; flex: none; }
+.pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  border: 1px solid var(--border);
+  color: var(--fg-soft);
+  white-space: nowrap;
+  transition: background .18s, border-color .18s, color .18s, transform .18s;
+}
+.pick-btn:hover { transform: translateY(-1px); }
+.pick-btn.main { background: var(--brand); border-color: transparent; color: #fff; }
+.pick-btn.main:hover { background: #7c6cf0; }
+.pick-btn.mirror { background: transparent; }
+.pick-btn.mirror:hover { border-color: var(--brand); color: var(--brand); }
+
+.modal-foot {
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--border-soft);
+  border-radius: 0 0 20px 20px;
+  font-size: 12.5px;
+  color: var(--fg-mute);
+  line-height: 1.7;
+}
+.modal-foot a { color: var(--brand); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .modal { padding: 16px; align-items: flex-end; }
+  .modal-card { max-width: none; border-radius: 20px; }
+  .pick { flex-wrap: wrap; }
+  .pick-links { width: 100%; padding-left: 52px; }
+  .pick-btn { flex: 1; justify-content: center; }
+}
 
 /* ---------- 目录树 ---------- */
 
