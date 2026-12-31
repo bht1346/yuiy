@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>安装指南 · MSCS 音乐共享系统</title>
-<meta name="description" content="MSCS 安装指南：服务端插件、Forge 模组、Fabric 模组的完整安装流程，目录约定、权限配置与常见问题排查。">
+<meta name="description" content="MSCS 安装指南：插件服、Fabric / Forge 专用服与 Forge / Fabric 客户端模组的完整安装流程，目录约定、权限配置与常见问题排查。">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -43,7 +43,7 @@
   <div class="wrap">
     <div class="crumb"><a href="index.html">首页</a> / 安装指南</div>
     <h1>安装指南</h1>
-    <p>服主装一个 jar，玩家装一个模组。总共不超过三分钟。</p>
+    <p>服主按服务器类型装一个 jar，玩家按加载器装一个模组。总共不超过三分钟。</p>
   </div>
 </header>
 
@@ -52,7 +52,7 @@
     <nav class="toc">
       <h5>本页目录</h5>
       <ul>
-        <a href="#server">服主：安装插件</a>
+        <a href="#server">服主：安装服务端</a>
         <a href="#client">玩家：安装模组</a>
         <a href="#dirs">目录约定</a>
         <a href="#perms">权限配置</a>
@@ -61,35 +61,65 @@
       </ul>
     </nav>
 
-    <h2 class="blk" id="server">服主：安装服务端插件</h2>
+    <h2 class="blk" id="server">服主：安装服务端</h2>
+
+    <p class="blk">按你的服务器类型选一个 jar，放到对应目录即可。插件服与模组服共用 <code>mscs:main</code> 协议，客户端模组通用。</p>
+
+    <div class="table-wrap" style="margin-bottom:24px">
+      <table>
+        <thead>
+          <tr><th>服务器类型</th><th>下载文件</th><th>放置目录</th><th>曲库目录</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Paper / Purpur / Spigot / CraftBukkit</td>
+            <td><code>MSCS-Plugin-2.1.0.jar</code></td>
+            <td><code>plugins/</code></td>
+            <td><code>plugins/MSCS/songs/</code></td>
+          </tr>
+          <tr>
+            <td>Fabric 专用服</td>
+            <td><code>MSCS-Fabric-Server-2.1.0.jar</code></td>
+            <td><code>mods/</code></td>
+            <td><code>config/mscs/songs/</code></td>
+          </tr>
+          <tr>
+            <td>Forge 专用服</td>
+            <td><code>MSCS-Forge-Server-2.1.0.jar</code></td>
+            <td><code>mods/</code></td>
+            <td><code>config/mscs/songs/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
         <div>
-          <h4>下载插件 jar</h4>
-          <p>从 <a href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">Releases</a> 下载 <code>MSCS-Plugin-2.0.0.jar</code>。服务端只需要这一个文件，没有任何依赖。</p>
+          <h4>下载对应 jar</h4>
+          <p>从 <a href="https://github.com/bht1346/MSCS/releases" target="_blank" rel="noopener">Releases</a> 下载上表中的一个文件。服务端只需要这一个 jar，没有任何额外依赖。</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
-          <h4>丢进 plugins/ 目录</h4>
-          <p>和别的插件一样放进服务器根目录的 <code>plugins/</code> 文件夹，重启服务器（或用热重载插件）。</p>
+          <h4>放进对应目录</h4>
+          <p>插件服放进 <code>plugins/</code>，模组服放进服务端 <code>mods/</code>，然后启动服务器。</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
           <h4>放入你的歌</h4>
-          <p>首次运行会自动生成 <code>plugins/MSCS/songs/</code>。把 MP3 丢进去即可，<strong>文件名就是歌名</strong>，不需要任何注册操作。</p>
+          <p>首次运行会自动生成曲库目录（<code>plugins/MSCS/songs/</code> 或 <code>config/mscs/songs/</code>）。把 MP3 丢进去即可，<strong>文件名就是歌名</strong>，不需要重启。</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
         <div>
           <h4>（可选）配置权限</h4>
-          <p>在权限插件里给管理员组加上 <code>mscs.level.1</code> ~ <code>mscs.level.4</code> 节点。详见下方「权限配置」。</p>
+          <p>插件服在权限插件里给管理员组加 <code>mscs.level.1</code> ~ <code>mscs.level.4</code> 节点；模组服 OP / 控制台默认 4 级，等级开关见 <code>config/mscs/permissions.yml</code>。详见下方「权限配置」。</p>
         </div>
       </div>
     </div>
@@ -97,8 +127,8 @@
     <div class="note note-info" style="margin-top:26px">
       <span class="note-ico">i</span>
       <div>
-        <strong>插件不会偷偷联网</strong>
-        <p>服务端插件不访问任何外部网络，所有文件交互只发生在服务器本地目录与游戏协议通道内。</p>
+        <strong>服务端不会偷偷联网</strong>
+        <p>插件服与模组服都不访问任何外部网络，所有文件交互只发生在服务器本地目录与游戏协议通道内。</p>
       </div>
     </div>
 
@@ -121,9 +151,9 @@
           3. 启动游戏进服<br>
           4. 首次进服自动创建 <code>config/ms/</code>
         </p>
-        <div class="dl-file">MSCS-Forge-2.0.0.jar</div>
-        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Forge-2.0.0.jar" download>下载 Forge 版</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Forge-2.0.0.jar" download>镜像下载 · gh-proxy.org</a>
+        <div class="dl-file">MSCS-Forge-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-2.1.0.jar" download>下载 Forge 版</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
 
       <article class="dl-card">
@@ -140,9 +170,9 @@
           3. 启动游戏进服<br>
           4. 首次进服自动创建 <code>config/ms/</code>
         </p>
-        <div class="dl-file">MSCS-Fabric-2.0.0.jar</div>
-        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Fabric-2.0.0.jar" download>下载 Fabric 版</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Fabric-2.0.0.jar" download>镜像下载 · gh-proxy.org</a>
+        <div class="dl-file">MSCS-Fabric-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-2.1.0.jar" download>下载 Fabric 版</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
     </div>
 
@@ -158,12 +188,17 @@
 
     <p class="blk">所有目录都明明白白摆在你看得见的地方，没有隐藏目录，没有隐藏文件。</p>
 
-    <div class="tree"><span class="p">服务端</span>  plugins/MSCS/
+    <div class="tree"><span class="p">插件服</span>  plugins/MSCS/
 ├── <span class="k">songs/</span>
 │   ├── <span class="k">过年歌.mp3</span>
 │   └── <span class="k">Another Song.mp3</span>
 ├── <span class="k">说明.txt</span>
 └── <span class="k">config.yml</span>
+
+<span class="p">模组服</span>  config/mscs/
+├── <span class="k">songs/</span>
+│   └── <span class="k">过年歌.mp3</span>
+└── <span class="k">permissions.yml</span>
 
 <span class="p">客户端</span>  config/ms/
 ├── <span class="k">我的歌.mp3</span>
@@ -172,9 +207,10 @@
     └── <span class="k">current_cache.tmp</span></div>
 
     <ul class="tree-notes">
-      <li><code>songs/</code> —— 服主自放的歌，全服可听</li>
-      <li><code>说明.txt</code> —— 自动生成，说明这是什么</li>
-      <li><code>config.yml</code> —— 插件自身配置</li>
+      <li><code>songs/</code> —— 服主自放的歌，全服可听；插件服在 <code>plugins/MSCS/songs/</code>，模组服在 <code>config/mscs/songs/</code></li>
+      <li><code>说明.txt</code> —— 插件服自动生成，说明这是什么</li>
+      <li><code>config.yml</code> —— 插件服自身配置</li>
+      <li><code>permissions.yml</code> —— 模组服 5 级开关，由 OP 用 <code>/ms st</code> 调整</li>
       <li><code>我的歌.mp3</code> —— 自己的歌，优先于服务端同名文件</li>
       <li><code>随手记.txt</code> —— 非音乐文件会被自动跳过</li>
       <li><code>tmp/</code> —— 临时目录，扫描时整体跳过；其中 <code>current_cache.tmp</code> 是唯一缓冲槽，覆盖式，播完即删</li>
@@ -214,13 +250,17 @@
 <span class="t-cmd">/ms st svipplayer false</span>    <span class="c"># 关闭四级管理员的音乐权限</span>
     </div>
 
-    <h3 class="blk">LuckPerms 示例</h3>
+    <h3 class="blk">插件服：LuckPerms 示例</h3>
 
     <div class="tree">
 <span class="t-cmd">lp group default permission set mscs.level.1 true</span>
 <span class="t-cmd">lp group vip    permission set mscs.level.2 true</span>
 <span class="t-cmd">lp group admin  permission set mscs.level.4 true</span>
     </div>
+
+    <h3 class="blk">模组服：OP 判级 + 等级开关文件</h3>
+
+    <p class="blk">Fabric / Forge 专用服没有 Bukkit 权限节点：OP 与控制台视为 4 级，普通玩家视为 0 级。5 个等级开关保存在 <code>config/mscs/permissions.yml</code>，由 OP 用 <code>/ms st &lt;等级&gt; &lt;true|false&gt;</code> 调整，不依赖任何权限模组。</p>
 
     <h2 class="blk" id="compat">兼容矩阵</h2>
 
@@ -231,10 +271,22 @@
         </thead>
         <tbody>
           <tr>
-            <td>服务端</td>
+            <td>插件服服务端</td>
             <td>Minecraft <strong>26.4 / 26.4.1</strong></td>
             <td>Bukkit/Spigot 标准 API，Java 25</td>
             <td>一个 jar 通用，Paper / Purpur / Spigot / CraftBukkit 均可用</td>
+          </tr>
+          <tr>
+            <td>Fabric 专用服</td>
+            <td>Minecraft <strong>26.4 / 26.4.1</strong></td>
+            <td>Fabric Loader <strong>0.20.1</strong> + Fabric API <strong>0.169.4+26.4</strong></td>
+            <td><code>environment: server</code>，0-mixin</td>
+          </tr>
+          <tr>
+            <td>Forge 专用服</td>
+            <td>Minecraft <strong>26.4 / 26.4.1</strong></td>
+            <td>Forge <strong>67.0.8</strong>（兼容 67.x / 68.x），Java 25</td>
+            <td>0-mixin</td>
           </tr>
           <tr>
             <td>客户端</td>
@@ -275,7 +327,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q">放进去的歌 /ms list 看不到</button>
-        <div class="faq-a"><p>确认文件在 <code>plugins/MSCS/songs/</code> 而不是别的地方，且扩展名是 <code>.mp3</code>（大小写不敏感）。加完文件可以执行 <code>/ms reload</code> 手动重扫。</p></div>
+        <div class="faq-a"><p>确认文件在曲库目录（插件服 <code>plugins/MSCS/songs/</code>，模组服 <code>config/mscs/songs/</code>）而不是别的地方，且扩展名是 <code>.mp3</code>（大小写不敏感）。加完文件可以执行 <code>/ms reload</code> 手动重扫。</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Tab 补全不工作</button>
@@ -283,11 +335,11 @@
       </div>
       <div class="faq-item">
         <button class="faq-q">服务端启动报错</button>
-        <div class="faq-a"><p>确认 Java 版本为 25，以及服务端是 Bukkit 系核心。冷门核心（如部分 Bukkit 衍生版）暂不在支持范围内。</p></div>
+        <div class="faq-a"><p>确认 Java 版本为 25，且服务端类型与 jar 匹配：插件服需要 Bukkit 系核心，模组服需要独立的 Fabric / Forge 服务端并放入对应服务端模组。不能把 Bukkit 插件直接塞进 Fabric / Forge 专用服。</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">怎么彻底卸载</button>
-        <div class="faq-a"><p>删掉 <code>plugins/MSCS-Plugin-*.jar</code> 和 <code>plugins/MSCS/</code> 目录；客户端删掉模组 jar 和 <code>config/ms/</code> 目录即可。没有别处的残留文件。</p></div>
+        <div class="faq-a"><p>插件服删掉 <code>plugins/MSCS-Plugin-*.jar</code> 和 <code>plugins/MSCS/</code>；模组服删掉服务端 <code>mods/</code> 里的 <code>MSCS-Fabric-Server-*.jar</code> 或 <code>MSCS-Forge-Server-*.jar</code> 和 <code>config/mscs/</code>；客户端删掉模组 jar 和 <code>config/ms/</code>。没有别处的残留文件。</p></div>
       </div>
     </div>
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MSCS 音乐共享系统 · 让服务器上的每一个人都能一起听歌</title>
-<meta name="description" content="MSCS（Music Share Client-Server）是一套独立的 Minecraft Java 版音乐共享方案：一个服务端插件 + Forge / Fabric 客户端模组。目录即曲库，全聊天控制，零 Paper 专有 API，0-mixin。">
+<meta name="description" content="MSCS（Music Share Client-Server）是一套独立的 Minecraft Java 版音乐共享方案：插件服与 Fabric / Forge 专用服全覆盖，配套 Forge / Fabric 客户端模组。目录即曲库，全聊天控制，0-mixin。">
 <meta property="og:title" content="MSCS 音乐共享系统">
 <meta property="og:description" content="把音乐放进一个目录，全服就能一起听。">
 <meta property="og:type" content="website">
@@ -50,14 +50,14 @@
       <h1>把音乐放进一个目录<br><span class="grad">全服就能一起听</span></h1>
       <p class="lead">
         MSCS（Music Share Client-Server）是一套完全独立的 Minecraft Java 版音乐共享方案：
-        一个服务端插件 + 两个客户端模组。服主把 MP3 丢进目录，玩家敲一条
+        插件服与 Fabric / Forge 专用服都能装，配套两个客户端模组。服主把 MP3 丢进目录，玩家敲一条
         <code>/ms play 歌名</code>，音乐就到了耳朵里。
       </p>
 
       <div class="hero-actions">
         <button class="btn btn-primary" data-modal-open="dl-modal" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-          下载 v2.0.0
+          下载 v2.1.0
         </button>
         <a class="btn btn-ghost" href="install.html">安装指南</a>
         <a class="btn btn-ghost" href="protocol.html">协议文档</a>
@@ -157,7 +157,7 @@
     <div class="sec-head sec-head--center">
       <span class="eyebrow">下载</span>
       <h2 class="sec-title">三件套，各取所需</h2>
-      <p class="sec-lead">服主装服务端插件，玩家按自己的加载器选一个模组。全部成品都在 GitHub Releases。</p>
+      <p class="sec-lead">插件服装服务端插件，模组服装对应的服务端模组，玩家按自己的加载器选一个客户端模组。全部成品都在 GitHub Releases。</p>
     </div>
 
     <div class="grid grid-3">
@@ -170,9 +170,9 @@
           </div>
         </div>
         <p class="desc">丢进 <code>plugins/</code> 即可。首次运行自动生成 <code>plugins/MSCS/songs/</code> 目录，把 MP3 放进去即可被全服识别。</p>
-        <div class="dl-file">MSCS-Plugin-2.0.0.jar</div>
-        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Plugin-2.0.0.jar" download>下载插件</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Plugin-2.0.0.jar" download>镜像下载 · gh-proxy.org</a>
+        <div class="dl-file">MSCS-Plugin-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Plugin-2.1.0.jar" download>下载插件</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Plugin-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
 
       <article class="dl-card">
@@ -184,9 +184,9 @@
           </div>
         </div>
         <p class="desc">放进客户端 <code>mods/</code> 目录。进服后自动创建 <code>config/ms/</code>，可以放自己的歌，只有自己能听。</p>
-        <div class="dl-file">MSCS-Forge-2.0.0.jar</div>
-        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Forge-2.0.0.jar" download>下载 Forge 版</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Forge-2.0.0.jar" download>镜像下载 · gh-proxy.org</a>
+        <div class="dl-file">MSCS-Forge-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-2.1.0.jar" download>下载 Forge 版</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
 
       <article class="dl-card">
@@ -198,9 +198,42 @@
           </div>
         </div>
         <p class="desc">与 Forge 版功能完全一致，同一个协议。装哪个都行，也可以两个一起用，互不冲突。</p>
-        <div class="dl-file">MSCS-Fabric-2.0.0.jar</div>
-        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Fabric-2.0.0.jar" download>下载 Fabric 版</a>
-        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Fabric-2.0.0.jar" download>镜像下载 · gh-proxy.org</a>
+        <div class="dl-file">MSCS-Fabric-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-2.1.0.jar" download>下载 Fabric 版</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
+      </article>
+    </div>
+
+    <h3 class="blk" style="margin-top:34px">模组服专用服务端</h3>
+    <p class="sec-lead">Fabric / Forge 专用服不需要 Bukkit 插件层，直接把对应服务端模组放进服务端 <code>mods/</code>，曲库在 <code>config/mscs/songs/</code>。</p>
+
+    <div class="grid grid-2">
+      <article class="dl-card">
+        <div class="dl-head">
+          <div class="dl-icon fabric">S</div>
+          <div>
+            <h3>Fabric 专用服模组</h3>
+            <div class="dl-meta">Fabric Loader 0.20.1 · API 0.169.4+26.4</div>
+          </div>
+        </div>
+        <p class="desc">服务端 <code>mods/</code> 目录。OP / 控制台默认 4 级，等级开关存于 <code>config/mscs/permissions.yml</code>。</p>
+        <div class="dl-file">MSCS-Fabric-Server-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-Server-2.1.0.jar" download>下载 Fabric 服务端版</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-Server-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
+      </article>
+
+      <article class="dl-card">
+        <div class="dl-head">
+          <div class="dl-icon forge">S</div>
+          <div>
+            <h3>Forge 专用服模组</h3>
+            <div class="dl-meta">Forge 67.0.8（兼容 67.x / 68.x）</div>
+          </div>
+        </div>
+        <p class="desc">服务端 <code>mods/</code> 目录。与 Fabric 服务端版、插件服共用同一套 <code>mscs:main</code> 协议。</p>
+        <div class="dl-file">MSCS-Forge-Server-2.1.0.jar</div>
+        <a class="btn btn-ghost" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-Server-2.1.0.jar" download>下载 Forge 服务端版</a>
+        <a class="dl-mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-Server-2.1.0.jar" download>镜像下载 · gh-proxy.org</a>
       </article>
     </div>
 
@@ -274,10 +307,15 @@
 
       <div>
         <h3 class="blk">目录约定</h3>
-        <div class="tree"><span class="p">服务端</span>  plugins/MSCS/
+        <div class="tree"><span class="p">插件服</span>  plugins/MSCS/
 ├── <span class="k">songs/</span>
 │   └── <span class="k">任意名字.mp3</span>
 └── <span class="k">说明.txt</span>
+
+<span class="p">模组服</span>  config/mscs/
+├── <span class="k">songs/</span>
+│   └── <span class="k">任意名字.mp3</span>
+└── <span class="k">permissions.yml</span>
 
 <span class="p">客户端</span>  config/ms/
 ├── <span class="k">我的歌.mp3</span>
@@ -285,8 +323,9 @@
     └── <span class="k">current_cache.tmp</span></div>
 
         <ul class="tree-notes">
-          <li><code>songs/</code> —— 服主自放的歌，全服可听</li>
-          <li><code>说明.txt</code> —— 自动生成，告诉玩家这是什么</li>
+          <li><code>songs/</code> —— 服主自放的歌，全服可听；插件服在 <code>plugins/MSCS/songs/</code>，模组服在 <code>config/mscs/songs/</code></li>
+          <li><code>说明.txt</code> —— 插件服自动生成，告诉玩家这是什么</li>
+          <li><code>permissions.yml</code> —— 模组服的 5 级开关，OP 用 <code>/ms st</code> 调整</li>
           <li><code>我的歌.mp3</code> —— 自己的歌，优先级最高</li>
           <li><code>tmp/</code> —— 临时缓冲与非音乐文件，其中 <code>current_cache.tmp</code> 是唯一缓冲槽，覆盖式，播完即删</li>
         </ul>
@@ -415,7 +454,7 @@
   <div class="modal-card">
     <div class="modal-head">
       <div>
-        <h3 id="dl-modal-title">下载 MSCS v2.0.0</h3>
+        <h3 id="dl-modal-title">下载 MSCS v2.1.0</h3>
         <p>选择一个版本，可以走官方直链或镜像站</p>
       </div>
       <button class="modal-close" data-modal-close type="button" aria-label="关闭">
@@ -428,35 +467,59 @@
         <div class="pick-icon plugin">S</div>
         <div class="pick-info">
           <h4>服务端插件</h4>
-          <code>MSCS-Plugin-2.0.0.jar</code>
+          <code>MSCS-Plugin-2.1.0.jar</code>
         </div>
         <div class="pick-links">
-          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Plugin-2.0.0.jar" download>官方下载</a>
-          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Plugin-2.0.0.jar" download>镜像站</a>
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Plugin-2.1.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Plugin-2.1.0.jar" download>镜像站</a>
+        </div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-icon fabric">S</div>
+        <div class="pick-info">
+          <h4>Fabric 专用服模组</h4>
+          <code>MSCS-Fabric-Server-2.1.0.jar</code>
+        </div>
+        <div class="pick-links">
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-Server-2.1.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-Server-2.1.0.jar" download>镜像站</a>
+        </div>
+      </div>
+
+      <div class="pick">
+        <div class="pick-icon forge">S</div>
+        <div class="pick-info">
+          <h4>Forge 专用服模组</h4>
+          <code>MSCS-Forge-Server-2.1.0.jar</code>
+        </div>
+        <div class="pick-links">
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-Server-2.1.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-Server-2.1.0.jar" download>镜像站</a>
         </div>
       </div>
 
       <div class="pick">
         <div class="pick-icon forge">F</div>
         <div class="pick-info">
-          <h4>Forge 模组</h4>
-          <code>MSCS-Forge-2.0.0.jar</code>
+          <h4>Forge 客户端模组</h4>
+          <code>MSCS-Forge-2.1.0.jar</code>
         </div>
         <div class="pick-links">
-          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Forge-2.0.0.jar" download>官方下载</a>
-          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Forge-2.0.0.jar" download>镜像站</a>
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-2.1.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Forge-2.1.0.jar" download>镜像站</a>
         </div>
       </div>
 
       <div class="pick">
         <div class="pick-icon fabric">F</div>
         <div class="pick-info">
-          <h4>Fabric 模组</h4>
-          <code>MSCS-Fabric-2.0.0.jar</code>
+          <h4>Fabric 客户端模组</h4>
+          <code>MSCS-Fabric-2.1.0.jar</code>
         </div>
         <div class="pick-links">
-          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Fabric-2.0.0.jar" download>官方下载</a>
-          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.0.0/MSCS-Fabric-2.0.0.jar" download>镜像站</a>
+          <a class="pick-btn main" href="https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-2.1.0.jar" download>官方下载</a>
+          <a class="pick-btn mirror" href="https://gh-proxy.org/https://github.com/bht1346/MSCS/releases/download/v2.1.0/MSCS-Fabric-2.1.0.jar" download>镜像站</a>
         </div>
       </div>
     </div>

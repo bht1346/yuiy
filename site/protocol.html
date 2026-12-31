@@ -240,7 +240,8 @@
     </ul>
 
     <div class="tree" style="margin-top:22px">
-<span class="p">服务端</span>  plugins/MSCS/songs/     <span class="c"># 只看这一层</span>
+<span class="p">插件服</span>  plugins/MSCS/songs/     <span class="c"># 只看这一层</span>
+<span class="p">模组服</span>  config/mscs/songs/      <span class="c"># Fabric / Forge 专用服</span>
 <span class="p">客户端</span>  config/ms/              <span class="c"># 只看这一层，tmp/ 整体排除</span>
     </div>
 
@@ -296,15 +297,23 @@
         <thead><tr><th>端</th><th>要点</th></tr></thead>
         <tbody>
           <tr>
-            <td>服务端</td>
-            <td>26.4 / 26.4.1 沿用 <code>CustomPacketPayload</code>；服务端侧通过 <code>Messenger</code> 收发</td>
+            <td>插件服服务端</td>
+            <td>通过 Bukkit <code>Messenger</code> 注册并收发 <code>mscs:main</code>，<code>Messenger.MAX_MESSAGE_SIZE</code> 为 1048576</td>
           </tr>
           <tr>
-            <td>Forge</td>
+            <td>Fabric 专用服</td>
+            <td><code>ServerPlayNetworking</code> 收发 <code>CustomPayload</code>，Brigadier 注册 <code>/ms</code>，<code>ServerTickEvents.END_SERVER_TICK</code> 驱动分块</td>
+          </tr>
+          <tr>
+            <td>Forge 专用服</td>
+            <td><code>ChannelBuilder</code> + <code>CustomPayloadEvent.BUS</code> + <code>ForgePayload</code>，<code>RegisterCommandsEvent.BUS</code> 注册 <code>/ms</code></td>
+          </tr>
+          <tr>
+            <td>Forge 客户端</td>
             <td>使用 <code>ChannelBuilder</code> + <code>CustomPayloadEvent</code> + <code>ForgePayload</code>；需显式注册通道，否则载荷会被丢弃</td>
           </tr>
           <tr>
-            <td>Fabric</td>
+            <td>Fabric 客户端</td>
             <td>通过 <code>ClientLevelEvents</code> 感知进服时机；编码接口参数顺序为 <code>encode(payload, buf)</code>，payload 在前</td>
           </tr>
         </tbody>
